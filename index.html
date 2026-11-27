@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta
+    name="description"
+    content="Lendo o passado: descubra, leia e compartilhe histórias sobre Presidente Prudente, sua cultura e suas memórias."
+  >
+
+  <meta name="theme-color" content="#fffaf4">
+
+  <title>Lendo o passado | Histórias que aproximam</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet"
+  >
+
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- EFEITOS INFANTIS -->
+  <link rel="stylesheet" href="efeitos-infantis.css">
+</head>
+
+<body>
+
+  <!-- CABEÇALHO -->
+
+  <header class="topbar">
+
+    <a class="brand" href="#inicio" aria-label="Lendo o passado - início">
+      <span class="brand-mark" aria-hidden="true">📚</span>
+
+      <span>
+        <strong>Lendo o passado</strong>
+        <small>Histórias que aproximam!</small>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      aria-controls="mainNav"
+      type="button"
+    >
+      ☰
+    </button>
+
+    <nav id="mainNav" aria-label="Navegação principal">
+      <a href="#inicio">Início</a>
+      <a href="#biblioteca">Biblioteca</a>
+      <a href="#sobre">Nossa Missão</a>
+
+      <a class="btn btn-small btn-primary" href="#compartilhar">
+        Compartilhar história ✨
+      </a>
+    </nav>
+
+  </header>
+
+
+  <main>
+
+    <!-- INÍCIO -->
+
+    <section class="hero" id="inicio">
+
+      <div class="hero-copy">
+
+        <span class="eyebrow">
+          Um mundo de histórias pertinho de você
+        </span>
+
+        <h1>
+          Descubra as <span><em>memórias</em></span><br>
+          da nossa cidade!
+        </h1>
+
+        <p>
+          Leia histórias, descubra lugares especiais de Presidente Prudente,
+          conheça diferentes culturas e compartilhe suas próprias memórias.
+        </p>
+
+        <div class="hero-actions">
+
+          <a class="btn btn-primary btn-large" href="#biblioteca">
+            Quero ler! <span>→</span>
+          </a>
+
+          <button
+            class="btn btn-light btn-large"
+            id="surpriseMe"
+            type="button"
+          >
+            🎲 Surpreenda-me
+          </button>
+
+        </div>
+
+        <div class="hero-note">
+          <span aria-hidden="true">⭐</span>
+          Ler, imaginar, descobrir e aprender juntos.
+        </div>
+
+      </div>
+
+
+      <!-- ILUSTRAÇÃO -->
+
+      <div
+        class="hero-art"
+        role="img"
+        aria-label="Ilustração de livros, sol, colinas e uma casinha"
+      >
+
+        <div class="sun"></div>
+
+        <div class="cloud cloud-one"></div>
+        <div class="cloud cloud-two"></div>
+
+        <div class="hill hill-back"></div>
+        <div class="hill hill-front"></div>
+
+        <div class="book-stack">
+          <div class="book book-a"></div>
+          <div class="book book-b"></div>
+          <div class="book book-c"></div>
+
+          <span class="tiny-star star-a">✦</span>
+          <span class="tiny-star star-b">✧</span>
+        </div>
+
+        <div class="little-house">
+          <div class="roof"></div>
+
+          <div class="house-body">
+            <div class="window"></div>
+            <div class="door"></div>
+          </div>
+        </div>
+
+        <div class="speech-bubble">
+          Era uma vez... 💭
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- DESTAQUES DO PROJETO -->
+
+    <section class="quick-stats" aria-label="Objetivos do projeto">
+
+      <div>
+        <span class="stat-icon" aria-hidden="true">📖</span>
+        <span>
+          <strong>Histórias</strong>
+          <small>para descobrir</small>
+        </span>
+      </div>
+
+      <div>
+        <span class="stat-icon" aria-hidden="true">🧡</span>
+        <span>
+          <strong>Memórias</strong>
+          <small>para preservar</small>
+        </span>
+      </div>
+
+      <div>
+        <span class="stat-icon" aria-hidden="true">🌻</span>
+        <span>
+          <strong>Cultura</strong>
+          <small>para valorizar</small>
+        </span>
+      </div>
+
+    </section>
+
+
+    <!-- BIBLIOTECA -->
+
+    <section class="library section-wrap" id="biblioteca">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">
+            📚 Hora da aventura
+          </span>
+
+          <h2>Escolha sua próxima leitura</h2>
+
+          <p>
+            Qual história vai despertar sua curiosidade hoje?
+          </p>
+        </div>
+
+        <button
+          class="btn btn-outline"
+          id="showFavorites"
+          type="button"
+          aria-pressed="false"
+        >
+          ♡ Ver meus favoritos
+        </button>
+
+      </div>
+
+
+      <!-- PESQUISA -->
+
+      <div class="search-row">
+
+        <label class="search-box">
+
+          <span aria-hidden="true">🔎</span>
+
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Buscar por título, autor ou assunto..."
+            aria-label="Buscar histórias"
+          >
+
+          <button
+            id="clearSearch"
+            type="button"
+            aria-label="Limpar busca"
+          >
+            ×
+          </button>
+
+        </label>
+
+
+        <select
+          id="categoryFilter"
+          aria-label="Filtrar histórias por tema"
+        >
+          <option value="Todas">Todos os temas</option>
+          <option value="Cidade">Nossa cidade</option>
+          <option value="Natureza">Natureza</option>
+          <option value="Família">Família e lembranças</option>
+          <option value="Imaginação">Imaginação</option>
+          <option value="História">História e cultura</option>
+        </select>
+
+      </div>
+
+
+      <!-- CATEGORIAS -->
+
+      <div class="filter-chips" id="filterChips">
+
+        <button
+          class="chip active"
+          data-category="Todas"
+          type="button"
+          aria-pressed="true"
+        >
+          Todas
+        </button>
+
+        <button
+          class="chip"
+          data-category="Cidade"
+          type="button"
+          aria-pressed="false"
+        >
+          Nossa cidade
+        </button>
+
+        <button
+          class="chip"
+          data-category="Natureza"
+          type="button"
+          aria-pressed="false"
+        >
+          Natureza
+        </button>
+
+        <button
+          class="chip"
+          data-category="Família"
+          type="button"
+          aria-pressed="false"
+        >
+          Família
+        </button>
+
+        <button
+          class="chip"
+          data-category="Imaginação"
+          type="button"
+          aria-pressed="false"
+        >
+          Imaginação
+        </button>
+
+        <button
+          class="chip"
+          data-category="História"
+          type="button"
+          aria-pressed="false"
+        >
+          História
+        </button>
+
+      </div>
+
+
+      <!-- HISTÓRIAS -->
+
+      <div
+        class="story-grid"
+        id="storyGrid"
+        aria-live="polite"
+        aria-label="Lista de histórias"
+      ></div>
+
+
+      <!-- ESTADO VAZIO -->
+
+      <div class="empty-state hidden" id="emptyState">
+
+        <span aria-hidden="true">🧐</span>
+
+        <h3>Não encontramos essa história</h3>
+
+        <p>
+          Tente outra palavra ou escolha um tema diferente.
+        </p>
+
+        <button
+          class="btn btn-primary"
+          id="resetFilters"
+          type="button"
+        >
+          Ver todas as histórias
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- COMPARTILHAR HISTÓRIAS -->
+
+    <section
+      class="share-banner section-wrap"
+      id="compartilhar"
+    >
+
+      <div class="share-emoji" aria-hidden="true">
+        ✍️
+      </div>
+
+      <div>
+
+        <span class="eyebrow">
+          Sua imaginação também importa!
+        </span>
+
+        <h2>Você conhece uma história especial?</h2>
+
+        <p>
+          Uma lembrança da sua família, uma aventura no bairro
+          ou uma história inventada pode fazer parte do nosso projeto.
+          Compartilhe sua criatividade!
+        </p>
+
+      </div>
+
+      <button
+        class="btn btn-primary"
+        id="openPublish"
+        type="button"
+      >
+        Quero compartilhar
+      </button>
+
+    </section>
+
+
+    <!-- PROJETO NAS ESCOLAS -->
+
+    <section
+      class="mission section-wrap"
+      id="projeto-escolas"
+    >
+
+      <div class="mission-art">
+
+        <div class="mission-circle">
+          🧡
+        </div>
+
+        <span class="floating f1">✦</span>
+        <span class="floating f2">📖</span>
+        <span class="floating f3">🌻</span>
+
+      </div>
+
+
+      <div class="mission-copy">
+
+        <span class="eyebrow">
+          🏫 Aprender também é uma aventura!
+        </span>
+
+        <h2>Explore, aprenda e conte suas próprias memórias.</h2>
+
+        <p>
+          O Lendo o passado também incentiva atividades educativas
+          nas escolas, estimulando a leitura, a escrita, a criatividade
+          e a descoberta da história e da cultura de Presidente Prudente.
+        </p>
+
+
+        <div class="mission-pills">
+
+          <span>Pequenos leitores</span>
+          <span>Atividades escolares</span>
+          <span>Cultura e memória</span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ATIVIDADES ESCOLARES -->
+
+    <section class="section-wrap" id="atividades">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">
+            🎨 Aprender brincando
+          </span>
+
+          <h2>Atividades para descobrir nossa cidade</h2>
+
+          <p>
+            Ideias para transformar histórias em experiências educativas.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="activities-grid">
+
+        <article class="activity-card">
+
+          <span class="activity-icon">🗣️</span>
+
+          <h3>Entrevista com a família</h3>
+
+          <p>
+            Converse com uma pessoa mais velha e descubra
+            uma lembrança interessante sobre a cidade.
+          </p>
+
+          <span class="activity-tag">
+            Memória e oralidade
+          </span>
+
+        </article>
+
+
+        <article class="activity-card">
+
+          <span class="activity-icon">🗺️</span>
+
+          <h3>Mapa das lembranças</h3>
+
+          <p>
+            Desenhe um mapa com lugares importantes
+            do seu bairro e conte suas histórias.
+          </p>
+
+          <span class="activity-tag">
+            História e geografia
+          </span>
+
+        </article>
+
+
+        <article class="activity-card">
+
+          <span class="activity-icon">✏️</span>
+
+          <h3>Crie seu próprio conto</h3>
+
+          <p>
+            Use sua imaginação para escrever uma história
+            inspirada em Presidente Prudente.
+          </p>
+
+          <span class="activity-tag">
+            Leitura e escrita
+          </span>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- SOBRE O PROJETO -->
+
+    <section class="section-wrap mission-extra" id="sobre">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">
+            ❤️ Nossa missão
+          </span>
+
+          <h2>Histórias que aproximam gerações</h2>
+
+          <p>
+            Um espaço para preservar memórias e incentivar
+            o conhecimento por meio da literatura.
+          </p>
+        </div>
+
+      </div>
+
+      <div class="about-content">
+
+        <p>
+          O <strong>Lendo o Passado</strong> é um projeto de ano letivo
+          desenvolvido pelos alunos do <strong>1º ano B do Ensino Médio</strong>,
+          integrado ao curso técnico de Multimídia do Senac.
+
+          Por aqui, cada história é uma viagem! Nosso objetivo é despertar
+          a imaginação, incentivar a leitura e preservar as memórias,
+          culturas e histórias de Presidente Prudente.
+        </p>
+
+        <p>
+          O Lendo o passado é uma plataforma digital voltada
+          à leitura, ao compartilhamento e à valorização de contos
+          e histórias relacionados às memórias de Presidente Prudente.
+
+          O projeto busca aproximar a comunidade da literatura,
+          permitindo descobrir histórias, conhecer diferentes
+          perspectivas e compartilhar lembranças.
+
+          Além de incentivar a leitura e a escrita, a plataforma
+          pretende contribuir com atividades educativas e com
+          a valorização da cultura, da história e das memórias
+          da comunidade prudentina.
+
+          As histórias enviadas passam por uma análise antes
+          de serem selecionadas para publicação ou destaque.
+        </p>
+
+
+        <div class="about-team">
+
+          <span class="team-decoration">✦</span>
+          <span class="team-subtitle">POR TRÁS DESSA AVENTURA</span>
+
+          <h3>Os escritores dos contos!</h3>
+
+          <p class="team-description">
+            Toda grande aventura precisa de uma equipe. Conheça quem
+            ajudou a transformar ideias, lembranças e palavras em
+            um mundo cheio de histórias!
+          </p>
+
+          <div class="team-class">
+            <span>✧</span> TURMA 1º ANO B <span>✧</span>
+          </div>
+
+          <ul>
+            <li>Ana Lara Girotto</li>
+            <li>Amanda Aparecida</li>
+            <li>Leonardo Oliveira Rocha</li>
+            <li>Heitor Silva Clemente</li>
+            <li>Arthur Pires</li>
+            <li>Matheus Hideki</li>
+          </ul>
+
+          <div class="team-footer">
+            <span>📖</span>
+            <p>
+              Porque uma história nunca termina quando alguém
+              continua contando!
+            </p>
+            <span>✦</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- RODAPÉ -->
+
+  <footer>
+
+    <a class="brand footer-brand" href="#inicio">
+
+      <span class="brand-mark" aria-hidden="true">📚</span>
+
+      <span>
+        <strong>Lendo o passado</strong>
+        <small>Uma história de cada vez.</small>
+      </span>
+
+    </a>
+
+
+    <p>
+      Um projeto educativo infantil e literário dedicado às histórias
+      de Presidente Prudente.
+    </p>
+
+
+    <div class="footer-links">
+
+      <a href="#inicio">Início</a>
+      <a href="#biblioteca">Biblioteca</a>
+      <a href="#compartilhar">Compartilhar</a>
+      <a href="#atividades">Escolas</a>
+      <a href="#sobre">Sobre</a>
+
+    </div>
+
+
+    <a href="#inicio" class="back-top">
+      Voltar ao topo ↑
+    </a>
+
+  </footer>
+
+
+  <!-- MODAL DE LEITURA E PUBLICAÇÃO -->
+
+  <div
+    class="modal-backdrop hidden"
+    id="modalBackdrop"
+    aria-hidden="true"
+  >
+
+    <section
+      class="modal"
+      id="modalDialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      tabindex="-1"
+    >
+
+      <button
+        class="modal-close"
+        id="closeModal"
+        type="button"
+        aria-label="Fechar janela"
+      >
+        ×
+      </button>
+
+      <div id="modalContent"></div>
+
+    </section>
+
+  </div>
+
+
+  <!-- AVISOS -->
+
+  <div
+    class="toast"
+    id="toast"
+    role="status"
+    aria-live="polite"
+  ></div>
+
+
+  <!-- SCRIPT PRINCIPAL -->
+
+  <script src="script.js"></script>
+
+  <!-- EFEITOS INFANTIS -->
+  <script src="efeitos-infantis.js"></script>
+
+</body>
+
+</html>

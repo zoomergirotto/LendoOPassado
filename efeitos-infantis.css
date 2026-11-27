@@ -1,0 +1,188 @@
+
+/* =====================================================
+   LENDO O PASSADO — EFEITOS INFANTIS
+===================================================== */
+
+#efeitos-infantis {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* VAGALUMES */
+
+.vagalume {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffd66e;
+    box-shadow:
+        0 0 8px #ffd66e,
+        0 0 18px rgba(255, 214, 110, .8);
+    animation: vagalumeBrilhar 3s ease-in-out infinite;
+}
+
+@keyframes vagalumeBrilhar {
+    0%, 100% {
+        opacity: .15;
+        transform: scale(.6);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* BORBOLETAS */
+
+.borboleta {
+    position: absolute;
+    left: -70px;
+    font-size: 27px;
+    animation: borboletaVoar linear infinite;
+    filter: drop-shadow(0 3px 4px rgba(100, 70, 40, .12));
+}
+
+@keyframes borboletaVoar {
+    0% {
+        transform: translate(0, 0) rotate(-10deg);
+    }
+    25% {
+        transform: translate(25vw, -35px) rotate(12deg);
+    }
+    50% {
+        transform: translate(50vw, 15px) rotate(-8deg);
+    }
+    75% {
+        transform: translate(75vw, -30px) rotate(10deg);
+    }
+    100% {
+        transform: translate(115vw, 0) rotate(-10deg);
+    }
+}
+
+/* LIVRINHO MASCOTE */
+
+#livrinho-mascote {
+    position: fixed;
+    z-index: 90;
+    right: 22px;
+    bottom: 22px;
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+#livrinho-botao {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    border: 3px solid white;
+    border-radius: 22px;
+    background: #ffe2c2;
+    box-shadow: 0 6px 20px rgba(91, 61, 36, .17);
+    font-size: 34px;
+    cursor: pointer;
+    animation: livrinhoPular 3s ease-in-out infinite;
+    transition: transform .2s;
+}
+
+#livrinho-botao:hover {
+    transform: scale(1.12) rotate(-7deg);
+}
+
+@keyframes livrinhoPular {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -9px;
+    }
+}
+
+#livrinho-fala {
+    width: min(220px, calc(100vw - 125px));
+    padding: 12px 15px;
+    border: 2px solid #f1d5b8;
+    border-radius: 17px 17px 4px 17px;
+    background: #fff;
+    color: #49372c;
+    font-size: 13px;
+    font-weight: 800;
+    line-height: 1.5;
+    box-shadow: 0 5px 20px rgba(91, 61, 36, .12);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: .25s ease;
+}
+
+#livrinho-fala.visivel {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* ESTRELINHAS DOS CLIQUES */
+
+.particula-magica {
+    position: fixed;
+    z-index: 999;
+    pointer-events: none;
+    color: #e99a55;
+    font-size: 19px;
+    animation: particulaSubir .8s ease-out forwards;
+}
+
+@keyframes particulaSubir {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(.5) rotate(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-45px) scale(1.4) rotate(90deg);
+    }
+}
+
+/* CELULAR */
+
+@media (max-width: 560px) {
+    #livrinho-mascote {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    #livrinho-botao {
+        width: 55px;
+        height: 55px;
+        font-size: 29px;
+    }
+
+    #livrinho-fala {
+        font-size: 12px;
+    }
+
+    .borboleta {
+        font-size: 22px;
+    }
+}
+
+/* ACESSIBILIDADE */
+
+@media (prefers-reduced-motion: reduce) {
+    .vagalume,
+    .borboleta,
+    #livrinho-botao {
+        animation: none !important;
+    }
+
+    .particula-magica {
+        display: none !important;
+    }
+}
